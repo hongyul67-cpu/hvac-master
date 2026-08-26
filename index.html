@@ -21,6 +21,9 @@
     border-radius:20px;padding:20px;background:linear-gradient(160deg,var(--panel),#0b1730);
     transition:.15s;position:relative;overflow:hidden}
   .tool:active{transform:scale(.99)}
+  /* 수업 슬라이드 카드는 예전엔 slides.html 로 가는 링크였는데 이제 이 화면에서
+     바로 여는 버튼이다. 버튼은 글꼴·정렬을 상속하지 않아 따로 맞춰 준다. */
+  button.tool{width:100%;text-align:left;font:inherit;cursor:pointer}
   .tool:hover{border-color:var(--acc)}
   .tool .ic{font-size:38px}
   .tool h2{font-size:19px;font-weight:900;margin:8px 0 4px}
@@ -52,14 +55,15 @@
   </div>
 
   <div class="cards">
-    <a class="tool slide" href="slides.html">
+    <button class="tool slide" type="button" id="openSlides">
       <div class="ic">📽️</div>
       <h2>수업 슬라이드</h2>
       <p>교실 화면으로 함께 보는 <b style="color:#fff">설명 자료</b>. 6단원 핵심 개념을
-         <b style="color:#fff">그림(SVG)·표</b> 중심으로 한 장씩. 방향키·스와이프로 넘기고
-         단원 칩으로 바로 이동, 전체화면 지원.</p>
+         <b style="color:#fff">그림(SVG)·표</b> 중심으로 한 장씩.
+         <b style="color:#fff">← → 방향키</b>나 아래 버튼으로 넘기고 단원 칩으로 바로 이동,
+         빈칸 모드·발문·전체화면 지원.</p>
       <span class="go">슬라이드 열기 →</span>
-    </a>
+    </button>
     <a class="tool game" href="game.html">
       <div class="ic">🎮</div>
       <h2>개념 게임</h2>
@@ -89,10 +93,19 @@
 </div>
 
 <script src="data.js"></script>
+<!-- 수업 슬라이드 — 원고(lesson.js) + 이 도구의 슬라이드 화면(slides.js).
+     예전 slides.html 이 이 둘로 나뉘어 index 안으로 들어왔습니다. -->
+<script src="lesson.js"></script>
+<script src="slides.js"></script>
 <script>
   document.getElementById('ugrid').innerHTML = window.GJ.units.map(function(u){
     return '<div class="u"><div class="i">'+u.icon+'</div><div class="n">'+u.id+'. '+u.name+'</div></div>';
   }).join('');
+
+  document.getElementById('openSlides').onclick = function(){
+    if(!window.Slides){ alert('수업자료를 불러오지 못했습니다.'); return; }
+    Slides.open();
+  };
 </script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 </body>
