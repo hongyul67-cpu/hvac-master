@@ -615,8 +615,8 @@ var SLIDES = [
 {u:5,t:"실제 회로도 — 자기유지 · 인터록",html:
 `<div class="ssub">시험에 나오는 실제 회로도입니다. 이름과 동작을 눈에 익히세요.</div>
 <div class="imgrow">
-  <div><div class="figimg"><img src="img/self-hold.png" alt="자기유지 회로도"></div><div class="figcap">자기유지 — PB1 {{기동}}, PB2 {{정지}}, {{Ry-a}}로 유지</div></div>
-  <div><div class="figimg"><img src="img/interlock.png" alt="인터록 회로도"></div><div class="figcap">인터록 — PB1→{{Ry1·RL}}, PB2→{{Ry2·GL}}, 서로 차단</div></div>
+  <div><div class="figimg"><img src="img/ckt-3.png" alt="자기유지 회로도"></div><div class="figcap">자기유지 — PB1 {{기동}}, PB2 {{정지}}, {{Ry-a}}로 유지</div></div>
+  <div><div class="figimg"><img src="img/ckt-1.png" alt="인터록 회로도"></div><div class="figcap">인터록 — PB1→{{Ry1·RL}}, PB2→{{Ry2·GL}}, 서로 차단</div></div>
 </div>`},
 
 {u:5,t:"시퀀스 회로 ③ 지연동작 · ④ 일정시간동작",html:
@@ -650,8 +650,8 @@ var SLIDES = [
 {u:5,t:"실제 회로도 — 지연동작 · 일정시간동작",html:
 `<div class="ssub">두 회로의 회로도와 타임차트를 비교해 보세요.</div>
 <div class="imgrow">
-  <div><div class="figimg"><img src="img/delay.png" alt="지연동작 회로도"></div><div class="figcap">지연동작 — 설정 시간 뒤 늦게 ON</div></div>
-  <div><div class="figimg"><img src="img/fixedtime.png" alt="일정시간동작 회로도"></div><div class="figcap">일정시간동작 — 동시에 ON, 시간 뒤 OFF</div></div>
+  <div><div class="figimg"><img src="img/ckt-4.png" alt="지연동작 회로도"></div><div class="figcap">지연동작 — 설정 시간 뒤 늦게 ON</div></div>
+  <div><div class="figimg"><img src="img/ckt-2.png" alt="일정시간동작 회로도"></div><div class="figcap">일정시간동작 — 동시에 ON, 시간 뒤 OFF</div></div>
 </div>
 <div class="defbox">공통 소자는 <span class="hl-a">타이머(T)</span> — '늦는 지점'만 다르다.</div>`},
 
