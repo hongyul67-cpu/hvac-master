@@ -5,7 +5,7 @@
 <!-- 수업용 「모두 같은 문제」 — ?fix=1 로 열면 문제·보기 순서가 고정됩니다 -->
 <script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>공조 마스터 · 점검 CBT</title>
+<title>공기조화설비 마스터 · 점검 CBT</title>
 <style>
   :root{ --bg:#070d1c; --panel:#0d1a33; --panel2:#111f3d; --line:#243456;
          --ink:#eaf1ff; --dim:#9db0d6; --acc:#22d3ee; --ok:#34d399; --no:#fb7185; }
@@ -101,7 +101,7 @@
 <div class="wrap">
   <header>
     <span class="logo">📝</span>
-    <h1>공조 마스터 <span class="muted" style="font-weight:700;font-size:13px">· 점검 CBT</span></h1>
+    <h1>공기조화설비 마스터 <span class="muted" style="font-weight:700;font-size:13px">· 점검 CBT</span></h1>
     <span class="sp"></span>
     <a class="homebtn" href="index.html">← 허브</a>
   </header>
@@ -255,7 +255,7 @@ function renderQ(){
   var g=game, q=g.qs[g.i], n=g.qs.length;
   screen.innerHTML =
     '<div class="topline"><button class="btn ghost sm" onclick="setup()">← 나가기</button>'
-    + '<span>문항 '+(g.i+1)+' / '+n+' · 맞은 개수 '+g.correct+'</span></div>'
+    + '<span>문항 '+(g.i+1)+' / '+n+(cfg.mode==='each'?' · 맞은 개수 '+g.correct:'')+'</span></div>'
     + '<div class="bar"><i style="width:'+(g.i/n*100)+'%"></i></div>'
     + '<div class="card">'
     +   '<span class="qtag">'+q.u+'. '+esc(unitName(q.u))+'</span>'
