@@ -87,6 +87,12 @@
   .flash .tip{margin-top:14px;font-size:13.5px;color:#fbbf24;font-weight:700}
   .flash .tapgo{position:absolute;right:16px;bottom:14px;font-size:11.5px;color:var(--dim)}
 
+  /* ── 그림 (links/fig.js) ── */
+  .lfig{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;margin:0 0 14px}
+  .lfig .lfh{font-size:12.5px;font-weight:800;color:var(--dim);margin:0 4px 8px}
+  .lfig figcaption,.figpage figcaption{color:var(--dim)}
+  .figpage .fig-gallery{margin-top:10px}
+  .figpage .uhead{font-size:14px;font-weight:900;margin:18px 4px 8px;color:var(--acc)}
   /* ── 짝맞추기 ── */
   .matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
   .mcol{display:flex;flex-direction:column;gap:8px}
@@ -161,6 +167,9 @@
 
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
 <script src="data.js"></script>
+<!-- 그림 — 그리는 도구(fig.js)는 links 의 공용 파일, 그림 모음(figs.js)은 이 저장소 것 -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="figs.js"></script>
 <script>
 "use strict";
 var GJ = window.GJ;
@@ -246,7 +255,9 @@ function poolOrders(){ return state.unit? GJ.orders.filter(function(c){return c.
 function modeMenu(){
   var title = state.unit? (state.unit+'. '+unitName(state.unit)) : '전체 단원';
   var nS = poolSorts().length, nO = poolOrders().length;
+  var nF = figKeys().length;
   var modes =
+    (nF? tile('🖼️','그림으로 먼저 보기','그림 '+nF+'장 — 누르면 크게','startFigs') : '') +
     tile('📖','배우기','개념 카드를 뒤집으며 익혀요','startLearn') +
     tile('🔗','짝맞추기','용어와 뜻을 연결해요','startMatch') +
     (nS? tile('🗂️','분류하기','알맞은 칸으로 옮겨요','startSort') : '') +
@@ -293,16 +304,50 @@ function renderLearn(){
     +     (c.tip?'<div class="tip">💡 '+esc(c.tip)+'</div>':'')
     +     '<div class="tapgo">탭 ↺</div></div>'
     + '</div></div>'
+    + '<div id="lfig"></div>'
     + '<div class="row">'
     +   '<button class="btn ghost" onclick="learnPrev()">← 이전</button>'
     +   '<button class="btn" onclick="learnNext()">'+(learn.i===n-1?'게임하러 가기 →':'다음 →')+'</button>'
     + '</div>';
-  document.getElementById('flash').onclick=function(){ this.classList.toggle('flip'); };
+  document.getElementById('flash').onclick=function(){ this.classList.toggle('flip'); showLearnFig(this.classList.contains('flip')); };
   // 힌트 오타 수정용 텍스트 교정
   var hl=document.querySelector('.hintlbl'); if(hl) hl.textContent='눌러서 뜻 확인 ↻';
 }
+/* 카드를 뒤집으면 그 카드의 그림을 카드 아래에 보여 준다 (앞면에는 두지 않는다 — 용어를 떠올리기 전에 답이 보이지 않게) */
+function showLearnFig(on){
+  var box=document.getElementById('lfig'); if(!box) return;
+  var k = on ? figForCard(learn.list[learn.i].t) : null;
+  box.innerHTML = k ? '<div class="lfig"><div class="lfh">🖼️ 그림으로 보기 · 누르면 크게</div>'+FIG.figure(k)+'</div>' : '';
+}
 window.learnNext=function(){ if(learn.i>=learn.list.length-1){ FX.banner({icon:'📖',title:'개념 한 바퀴 완료!',sub:'이제 게임으로 확인해 볼까요?',stars:false,btn:'게임 메뉴로 →',onClose:modeMenu}); return;} learn.i++; renderLearn(); };
 window.learnPrev=function(){ if(learn.i>0){ learn.i--; renderLearn(); } };
+
+/* ══════════ 0) 그림으로 먼저 보기 (figs.js · links/fig.js) ══════════
+   어느 그림이 어느 단원·카드에 붙는지는 figs.js 의 topics · cards 가 정한다. */
+function figKeys(u){
+  if(!window.FIG || !window.FIGS) return [];
+  u = u===undefined ? state.unit : u;
+  return Object.keys(FIGS).filter(function(k){ var tp=FIGS[k].topics||[]; return tp.length && (!u || tp.indexOf(u)>=0); });
+}
+function figForCard(term){
+  if(!window.FIG || !window.FIGS) return null;
+  return Object.keys(FIGS).filter(function(k){ return (FIGS[k].cards||[]).indexOf(term)>=0; })[0] || null;
+}
+function startFigs(){
+  var units = state.unit ? GJ.units.filter(function(x){return x.id===state.unit}) : GJ.units;
+  var seen = {}, body = units.map(function(u){
+    var ks = figKeys(u.id).filter(function(k){ if(seen[k]) return false; seen[k]=1; return true; });
+    return ks.length ? '<div class="uhead">'+u.icon+' '+u.id+'. '+esc(u.name)+' <span class="muted" style="font-size:12px">· '+ks.length+'장</span></div>'+FIG.gallery(ks) : '';
+  }).join('');
+  screen.innerHTML =
+    '<div class="topline"><button class="btn ghost sm" onclick="modeMenu()">← 메뉴</button>'
+    + '<span>🖼️ 그림으로 먼저 보기</span></div>'
+    + '<div class="card muted" style="font-size:12.5px;line-height:1.6">그림을 먼저 훑어본 뒤 <b style="color:#fff">📖 배우기</b> 카드로 넘어가세요. 그림을 누르면 크게 보입니다.</div>'
+    + '<div class="figpage">'+body+'</div>'
+    + '<div class="row" style="margin-top:16px"><button class="btn" onclick="startLearn()">📖 배우기로 →</button></div>';
+  window.scrollTo(0,0);
+}
+window.startFigs=startFigs;
 
 /* ══════════ 2) 짝맞추기 ══════════ */
 var match={};
