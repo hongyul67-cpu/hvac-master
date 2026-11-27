@@ -254,7 +254,7 @@ window.start=function(){
 function renderQ(){
   var g=game, q=g.qs[g.i], n=g.qs.length;
   screen.innerHTML =
-    '<div class="topline"><button class="btn ghost sm" onclick="setup()">← 나가기</button>'
+    '<div class="topline"><button class="btn ghost sm" onclick="setup()">🏠 처음으로</button>'
     + '<span>문항 '+(g.i+1)+' / '+n+(cfg.mode==='each'?' · 맞은 개수 '+g.correct:'')+'</span></div>'
     + '<div class="bar"><i style="width:'+(g.i/n*100)+'%"></i></div>'
     + '<div class="card">'
