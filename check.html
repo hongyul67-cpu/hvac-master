@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>공기조화설비 마스터 · 점검 CBT</title>
 <style>
-  :root{ --bg:#070d1c; --panel:#0d1a33; --panel2:#111f3d; --line:#243456;
-         --ink:#eaf1ff; --dim:#9db0d6; --acc:#22d3ee; --ok:#34d399; --no:#fb7185; }
+  :root{ --bg:#f6f7fb; --panel:#ffffff; --panel2:#f3f5fa; --line:#e8ebf2;
+         --ink:#2b2f3a; --dim:#5f667a; --acc:#0e9bb1; --ok:#229d70; --no:#fa536b; }
   *{box-sizing:border-box}
   /* 버튼은 색·글꼴을 상속하지 않아 기본 검은 글씨가 된다 — 어두운 배경에서 안 보이므로 전역 지정 */
   button,input,select,textarea{color:var(--ink);font-family:inherit}
   html,body{margin:0}
-  body{background:radial-gradient(1200px 700px at 50% -10%,#12234a,#070d1c 60%);
+  body{background:radial-gradient(1200px 700px at 50% -10%,#e8ecf6,#f6f7fb 60%);
        color:var(--ink);font-family:system-ui,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;
        min-height:100vh;-webkit-tap-highlight-color:transparent}
   .wrap{max-width:720px;margin:0 auto;padding:16px 14px 90px}
@@ -24,10 +24,10 @@
   .homebtn{border:1px solid var(--line);background:var(--panel);color:var(--dim);
     border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:none}
   .muted{color:var(--dim)}
-  .card{background:linear-gradient(160deg,var(--panel),#0b1730);border:1px solid var(--line);
+  .card{background:linear-gradient(160deg,var(--panel),#eef2f9);border:1px solid var(--line);
     border-radius:18px;padding:16px}
   .btn{border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:900;font-family:inherit;
-    cursor:pointer;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;width:100%}
+    cursor:pointer;background:linear-gradient(135deg,#0d97d6,#2563eb);color:#fff;width:100%}
   .btn:active{transform:translateY(1px)}
   .btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
   .btn.sm{width:auto;padding:9px 14px;font-size:13px}
@@ -42,22 +42,22 @@
   .uchk{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:11px 12px;
     cursor:pointer;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px;transition:.12s}
   .uchk .bx{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:flex;
-    align-items:center;justify-content:center;font-size:13px;color:#fff;flex:none}
-  .uchk.on{border-color:var(--acc);background:#0e2233}
-  .uchk.on .bx{background:var(--acc);border-color:var(--acc);color:#04121f}
+    align-items:center;justify-content:center;font-size:13px;color:#2b2f3a;flex:none}
+  .uchk.on{border-color:var(--acc);background:#edf3f8}
+  .uchk.on .bx{background:var(--acc);border-color:var(--acc);color:#f3f7fa}
   .uchk.all{grid-column:1/-1}
   .pills{display:flex;gap:8px;flex-wrap:wrap}
   .pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;
     font-size:13.5px;font-weight:800;cursor:pointer;color:var(--ink);font-family:inherit}
-  .pill.on{border-color:var(--acc);background:#0e2233;color:var(--acc)}
+  .pill.on{border-color:var(--acc);background:#edf3f8;color:var(--acc)}
 
   /* 퀴즈 */
   .topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;
     font-size:12.5px;color:var(--dim);font-weight:700}
-  .bar{height:8px;background:#0a1730;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
-  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#3b82f6);transition:width .3s}
+  .bar{height:8px;background:#eff2f9;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0e9bb1,#3b82f6);transition:width .3s}
   .qtag{display:inline-block;font-size:11px;font-weight:800;color:var(--acc);
-    background:#0e2233;border:1px solid #1c3a4d;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+    background:#edf3f8;border:1px solid #e6eff5;border-radius:999px;padding:3px 10px;margin-bottom:10px}
   .qtext{font-size:17.5px;font-weight:800;line-height:1.5;margin-bottom:14px}
   .qimg{background:#f7fafc;border-radius:12px;padding:8px;text-align:center;margin:0 0 14px}
   .qimg img{max-width:100%;max-height:240px;height:auto;border-radius:6px}
@@ -68,13 +68,13 @@
   .choice .lab{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);
     display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex:none;color:var(--dim)}
   .choice:active{transform:scale(.99)}
-  .choice.pick{border-color:var(--acc);background:#0e2233}
-  .choice.correct{border-color:var(--ok);background:#0f2c22}
-  .choice.correct .lab{background:var(--ok);border-color:var(--ok);color:#04120c}
-  .choice.wrong{border-color:var(--no);background:#2c1220}
-  .choice.wrong .lab{background:var(--no);border-color:var(--no);color:#2c0a12}
+  .choice.pick{border-color:var(--acc);background:#edf3f8}
+  .choice.correct{border-color:var(--ok);background:#eef9f5}
+  .choice.correct .lab{background:var(--ok);border-color:var(--ok);color:#f5fbf9}
+  .choice.wrong{border-color:var(--no);background:#f8eef3}
+  .choice.wrong .lab{background:var(--no);border-color:var(--no);color:#f9eff2}
   .choice.lock{pointer-events:none}
-  .expl{margin-top:14px;border:1px solid var(--line);background:#0a1526;border-radius:13px;padding:13px;
+  .expl{margin-top:14px;border:1px solid var(--line);background:#f0f4f9;border-radius:13px;padding:13px;
     font-size:13.5px;line-height:1.6;display:none}
   .expl.show{display:block}
   .expl b{color:var(--acc)}
@@ -95,6 +95,24 @@
   .review .e{font-size:12.5px;color:var(--dim);margin-top:6px;line-height:1.55}
   .hide{display:none!important}
   .toolbadge{font-size:12px;color:var(--dim);margin-top:4px}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>
@@ -319,8 +337,8 @@ function finish(){
     '<div class="card center">'
     + '<div class="scorebig" style="color:'+(score>=70?'#34d399':score>=50?'#fbbf24':'#fb7185')+'">'+score+'<span style="font-size:22px">점</span></div>'
     + '<div class="grade">'+grade+'</div>'
-    + '<div class="stat"><div class="b"><b style="color:#34d399">'+g.correct+'</b><span>맞음</span></div>'
-    +   '<div class="b"><b style="color:#fb7185">'+(n-g.correct)+'</b><span>틀림</span></div>'
+    + '<div class="stat"><div class="b"><b style="color:#229d70">'+g.correct+'</b><span>맞음</span></div>'
+    +   '<div class="b"><b style="color:#fa536b">'+(n-g.correct)+'</b><span>틀림</span></div>'
     +   '<div class="b"><b>'+dur+'s</b><span>소요</span></div></div>'
     + '<button class="btn" onclick="submitResult('+g.correct+','+n+','+dur+')">📤 결과 제출하기</button>'
     + '<div class="row" style="margin-top:8px">'

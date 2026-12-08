@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>공기조화설비 마스터 · 개념 게임</title>
 <style>
-  :root{ --bg:#070d1c; --panel:#0d1a33; --panel2:#111f3d; --line:#243456;
-         --ink:#eaf1ff; --dim:#9db0d6; --acc:#22d3ee; }
+  :root{ --bg:#f6f7fb; --panel:#ffffff; --panel2:#f3f5fa; --line:#e8ebf2;
+         --ink:#2b2f3a; --dim:#5f667a; --acc:#0e9bb1; }
   *{box-sizing:border-box}
   /* 버튼은 색·글꼴을 상속하지 않아 기본 검은 글씨가 된다 — 어두운 배경에서 안 보이므로 전역 지정 */
   button,input,select,textarea{color:var(--ink);font-family:inherit}
   html,body{margin:0}
-  body{background:radial-gradient(1200px 700px at 50% -10%,#12234a,#070d1c 60%);
+  body{background:radial-gradient(1200px 700px at 50% -10%,#e8ecf6,#f6f7fb 60%);
        color:var(--ink);font-family:system-ui,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;
        min-height:100vh;-webkit-tap-highlight-color:transparent}
   .wrap{max-width:760px;margin:0 auto;padding:16px 14px 90px}
@@ -30,7 +30,7 @@
   #hud{margin:8px 0 4px}
 
   /* 카드 공통 */
-  .card{background:linear-gradient(160deg,var(--panel),#0b1730);border:1px solid var(--line);
+  .card{background:linear-gradient(160deg,var(--panel),#eef2f9);border:1px solid var(--line);
     border-radius:18px;padding:16px}
   .muted{color:var(--dim)}
 
@@ -42,7 +42,7 @@
   .utile .ic{font-size:26px}
   .utile .nm{font-weight:900;margin-top:6px;font-size:15px}
   .utile .cnt{font-size:11.5px;color:var(--dim);margin-top:2px}
-  .utile.all{grid-column:1/-1;background:linear-gradient(120deg,#123a5c,#0d1f3f)}
+  .utile.all{grid-column:1/-1;background:linear-gradient(120deg,#e5eef5,#ebf0f7)}
 
   .modes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
   .mode{flex:1;min-width:130px;border:1px solid var(--line);background:var(--panel);
@@ -57,15 +57,15 @@
   .sechead .ln{flex:1;height:1px;background:var(--line)}
 
   /* 진행 바 */
-  .bar{height:8px;background:#0a1730;border:1px solid var(--line);
+  .bar{height:8px;background:#eff2f9;border:1px solid var(--line);
     border-radius:999px;overflow:hidden;margin:2px 0 14px}
   .bar > i{display:block;height:100%;width:0;border-radius:999px;
-    background:linear-gradient(90deg,#22d3ee,#3b82f6);transition:width .3s}
+    background:linear-gradient(90deg,#0e9bb1,#3b82f6);transition:width .3s}
   .topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;
     font-size:12.5px;color:var(--dim);font-weight:700}
 
   .btn{border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:900;
-    font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#0ea5e9,#2563eb);
+    font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#0d97d6,#2563eb);
     color:#fff;width:100%}
   .btn:active{transform:translateY(1px)}
   .btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
@@ -78,13 +78,13 @@
   .flash.flip .inner{transform:rotateY(180deg)}
   .flash .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;
     border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:center}
-  .flash .front{background:linear-gradient(160deg,#12325a,#0d1f3f)}
-  .flash .back{background:linear-gradient(160deg,#0d1f3f,#0b1730);transform:rotateY(180deg)}
+  .flash .front{background:linear-gradient(160deg,#e5ecf5,#ebf0f7)}
+  .flash .back{background:linear-gradient(160deg,#ebf0f7,#eef2f9);transform:rotateY(180deg)}
   .flash .u{font-size:11.5px;font-weight:800;color:var(--acc);letter-spacing:.5px}
   .flash .term{font-size:26px;font-weight:900;margin-top:8px;line-height:1.25}
   .flash .hintlbl{margin-top:14px;font-size:12px;color:var(--dim)}
   .flash .def{font-size:16px;line-height:1.65;margin-top:6px}
-  .flash .tip{margin-top:14px;font-size:13.5px;color:#fbbf24;font-weight:700}
+  .flash .tip{margin-top:14px;font-size:13.5px;color:#b68403;font-weight:700}
   .flash .tapgo{position:absolute;right:16px;bottom:14px;font-size:11.5px;color:var(--dim)}
 
   /* ── 그림 (links/fig.js) ── */
@@ -100,7 +100,7 @@
     cursor:pointer;font-size:13.5px;line-height:1.4;transition:.12s;text-align:left;min-height:52px;
     display:flex;align-items:center;color:var(--ink);font-family:inherit}
   .mitem.term{font-weight:800}
-  .mitem.sel{border-color:var(--acc);background:#0e2b3d;box-shadow:0 0 0 2px rgba(34,211,238,.25)}
+  .mitem.sel{border-color:var(--acc);background:#ebf3f8;box-shadow:0 0 0 2px rgba(14,155,177,.25)}
   .mitem.done{opacity:.35;pointer-events:none;border-style:dashed}
   .mitem.bad{animation:mbad .4s}
   @keyframes mbad{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -115,7 +115,7 @@
     padding:8px;border:1px dashed var(--line);border-radius:14px;margin-bottom:12px}
   .buckets{display:grid;gap:10px}
   .bucket{border:2px dashed var(--line);border-radius:16px;padding:10px;min-height:74px;transition:.15s}
-  .bucket.over{border-style:solid;background:#0e1f3d}
+  .bucket.over{border-style:solid;background:#ebf0f8}
   .bucket .bh{font-size:13px;font-weight:900;margin-bottom:6px;text-align:center}
   .bucket .drop{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:34px}
   .selhint{text-align:center;font-size:12px;color:var(--dim);margin-bottom:8px}
@@ -126,16 +126,16 @@
     padding:12px 12px 12px 44px;font-size:14px;font-weight:700;position:relative;cursor:grab;
     touch-action:none}
   .ostep .no{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;
-    border-radius:50%;background:#1c2f52;color:var(--acc);font-size:12px;font-weight:900;
+    border-radius:50%;background:#e5eaf5;color:var(--acc);font-size:12px;font-weight:900;
     display:flex;align-items:center;justify-content:center}
   .ostep.drag{opacity:.4}
   .ostep.over{border-color:var(--acc)}
-  .ostep.ok{border-color:#34d399;background:#0f2c22}
+  .ostep.ok{border-color:#229d70;background:#eef9f5}
   .ostep.no{}
 
   /* 학습 기록 */
   .stgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .stb{background:#0a1730;border:1px solid var(--line);border-radius:11px;padding:9px 4px;text-align:center}
+  .stb{background:#eff2f9;border:1px solid var(--line);border-radius:11px;padding:9px 4px;text-align:center}
   .stb b{display:block;font-size:19px;font-weight:900;line-height:1.2}
   .stb span{font-size:10.5px;color:var(--dim);font-weight:700}
 
@@ -143,6 +143,24 @@
   .big{font-size:40px}
   .hide{display:none!important}
   .scoreline{font-size:13px;color:var(--dim);margin-top:6px}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>
@@ -196,9 +214,9 @@ function paintStat(){   // 모드 메뉴에 떠 있으면 즉시 갱신
 function statCardInner(){
   return '<div class="stgrid">'
     + '<div class="stb"><b>'+statTries()+'</b><span>시도</span></div>'
-    + '<div class="stb"><b style="color:#34d399">'+STATS.correct+'</b><span>정답</span></div>'
-    + '<div class="stb"><b style="color:#fb7185">'+STATS.miss+'</b><span>틀림</span></div>'
-    + '<div class="stb"><b style="color:#22d3ee">'+statAcc()+'%</b><span>정확도</span></div>'
+    + '<div class="stb"><b style="color:#229d70">'+STATS.correct+'</b><span>정답</span></div>'
+    + '<div class="stb"><b style="color:#fa536b">'+STATS.miss+'</b><span>틀림</span></div>'
+    + '<div class="stb"><b style="color:#0e9bb1">'+statAcc()+'%</b><span>정확도</span></div>'
     + '</div>';
 }
 /* 결과 제출 */
@@ -237,7 +255,7 @@ function home(){
     + '<div class="big">🌬️</div>'
     + '<div style="font-size:19px;font-weight:900;margin-top:4px">공기조화설비 개념 게임</div>'
     + '<div class="muted" style="font-size:13px;margin-top:6px;line-height:1.6">'
-    + '단원을 고르고 → <b style="color:#fff">배우기</b>로 익힌 뒤 → 게임으로 확인해요.<br>'
+    + '단원을 고르고 → <b style="color:#2b2f3a">배우기</b>로 익힌 뒤 → 게임으로 확인해요.<br>'
     + '먼저 보고 익히는 게 순서!</div></div>'
     + '<div class="sechead"><b>단원 선택</b><span class="ln"></span></div>'
     + '<div class="grid">'
@@ -263,7 +281,7 @@ function modeMenu(){
     (nS? tile('🗂️','분류하기','알맞은 칸으로 옮겨요','startSort') : '') +
     (nO? tile('🔢','순서맞추기','올바른 순서로 배열해요','startOrder') : '');
   screen.innerHTML =
-    '<div class="topline"><span>선택: <b style="color:#fff">'+title+'</b></span>'
+    '<div class="topline"><span>선택: <b style="color:#2b2f3a">'+title+'</b></span>'
     + '<button class="btn ghost sm" onclick="home()">단원 바꾸기</button></div>'
     + (state.unit===5 ? seqMasterNote() : '')
     + '<div class="modes">'+modes+'</div>'
@@ -272,11 +290,11 @@ function modeMenu(){
     +   '<div id="statbox">'+statCardInner()+'</div>'
     +   '<button class="btn" style="margin-top:12px" onclick="submitGame()">📤 결과 제출하기</button>'
     +   '<div class="muted" style="font-size:12px;margin-top:8px;line-height:1.55;text-align:center">'
-    +     '틀리면 <b style="color:#fb7185">시도</b>에 함께 기록돼요 · 여러 게임을 한 뒤 한 번에 제출하면 됩니다</div>'
+    +     '틀리면 <b style="color:#fa536b">시도</b>에 함께 기록돼요 · 여러 게임을 한 뒤 한 번에 제출하면 됩니다</div>'
     + '</div>'
     + '<div class="card muted" style="font-size:12.5px;line-height:1.6;margin-top:10px">'
-    + '💡 <b style="color:#fff">배우기</b>를 먼저 한 바퀴 돌린 뒤 게임을 하면 훨씬 쉬워요. '
-    + '게임에서 <b style="color:#22d3ee">콤보</b>를 쌓으면 점수가 2~3배!</div>';
+    + '💡 <b style="color:#2b2f3a">배우기</b>를 먼저 한 바퀴 돌린 뒤 게임을 하면 훨씬 쉬워요. '
+    + '게임에서 <b style="color:#0e9bb1">콤보</b>를 쌓으면 점수가 2~3배!</div>';
 }
 /* 더 깊이 → 시퀀스 마스터 (2026-12-08) — 시퀀스(유접점 릴레이) 본편은 sequence-master 로.
    5단원(자동제어) 내용은 그대로 두고 메뉴 위에 안내 한 줄만. ?rc= 는 물고 간다. */
@@ -351,7 +369,7 @@ function startFigs(){
   screen.innerHTML =
     '<div class="topline"><button class="btn ghost sm" onclick="modeMenu()">← 메뉴</button>'
     + '<span>🖼️ 그림으로 먼저 보기</span></div>'
-    + '<div class="card muted" style="font-size:12.5px;line-height:1.6">그림을 먼저 훑어본 뒤 <b style="color:#fff">📖 배우기</b> 카드로 넘어가세요. 그림을 누르면 크게 보입니다.</div>'
+    + '<div class="card muted" style="font-size:12.5px;line-height:1.6">그림을 먼저 훑어본 뒤 <b style="color:#2b2f3a">📖 배우기</b> 카드로 넘어가세요. 그림을 누르면 크게 보입니다.</div>'
     + '<div class="figpage">'+body+'</div>'
     + '<div class="row" style="margin-top:16px"><button class="btn" onclick="startLearn()">📖 배우기로 →</button></div>';
   window.scrollTo(0,0);
@@ -374,7 +392,7 @@ function renderMatch(){
   screen.innerHTML =
     '<div class="topline"><button class="btn ghost sm" onclick="modeMenu()">← 메뉴</button>'
     + '<span>짝맞추기 · '+match.pairs.length+'쌍</span></div>'
-    + '<div class="selhint">왼쪽 <b style="color:#fff">용어</b>와 오른쪽 <b style="color:#fff">뜻</b>을 눌러 연결하세요</div>'
+    + '<div class="selhint">왼쪽 <b style="color:#2b2f3a">용어</b>와 오른쪽 <b style="color:#2b2f3a">뜻</b>을 눌러 연결하세요</div>'
     + '<div class="matchgrid"><div class="mcol">'+L+'</div><div class="mcol">'+R+'</div></div>';
   Array.prototype.forEach.call(screen.querySelectorAll('.mitem'),function(b){
     b.onclick=function(){ matchTap(b); };
