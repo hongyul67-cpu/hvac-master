@@ -265,6 +265,7 @@ function modeMenu(){
   screen.innerHTML =
     '<div class="topline"><span>선택: <b style="color:#fff">'+title+'</b></span>'
     + '<button class="btn ghost sm" onclick="home()">단원 바꾸기</button></div>'
+    + (state.unit===5 ? seqMasterNote() : '')
     + '<div class="modes">'+modes+'</div>'
     + '<div class="sechead"><b>내 학습 기록</b><span class="ln"></span></div>'
     + '<div class="card" style="padding:14px">'
@@ -276,6 +277,14 @@ function modeMenu(){
     + '<div class="card muted" style="font-size:12.5px;line-height:1.6;margin-top:10px">'
     + '💡 <b style="color:#fff">배우기</b>를 먼저 한 바퀴 돌린 뒤 게임을 하면 훨씬 쉬워요. '
     + '게임에서 <b style="color:#22d3ee">콤보</b>를 쌓으면 점수가 2~3배!</div>';
+}
+/* 더 깊이 → 시퀀스 마스터 (2026-12-08) — 시퀀스(유접점 릴레이) 본편은 sequence-master 로.
+   5단원(자동제어) 내용은 그대로 두고 메뉴 위에 안내 한 줄만. ?rc= 는 물고 간다. */
+function seqMasterNote(){
+  var m = location.search.match(/[?&]rc=[^&]*/);
+  var url = 'https://hongyul67-cpu.github.io/sequence-master/' + (m ? '?' + m[0].slice(1) : '');
+  return '<p class="seqm-note" style="margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f0c95a;color:#5a4300;font-size:14px;line-height:1.5">'
+       + '🔌 시퀀스를 처음부터 깊게 — <a href="' + url + '" target="_blank" rel="noopener" style="color:#8a5a00;font-weight:700">「시퀀스 마스터」</a>(회로를 직접 눌러 보는 시뮬레이터)</p>';
 }
 function tile(ic,t,d,fn){
   return '<button class="mode" onclick="'+fn+'()"><div class="mi">'+ic+'</div>'
