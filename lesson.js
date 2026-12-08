@@ -30,7 +30,7 @@
 (function () {
   if (document.getElementById('hv-bp-css')) return;
   var css = [
-    /* 색을 안 정한 SVG 글자는 기본이 검정 — 밝은 기본색을 준다 */
+    /* 색을 안 정한 SVG 글자의 기본색 — 12-08 밝은 칠판에 맞춰 진한 색으로(예전 어두운 칠판용 흰 글자·형광 강조색을 바꿈) */
     /* 그림 높이를 묶어 둔다 — board-pro 의 .bp-fig svg 는 width:100% 라
        가로가 넓으면 SVG 가 세로로도 같이 커져서 요점 줄을 도구바 밑으로 밀어낸다.
        (예전 뷰어도 같은 이유로 max-height 를 걸어 두었다)
@@ -39,34 +39,34 @@
     '#bp .bp-fig svg{max-height:34vh;height:auto;width:100%}',
     '@media(max-height:820px){#bp .bp-fig svg{max-height:30vh}}',
     '#bp svg text{font-family:inherit}',
-    '#bp svg text:not([class]):not([fill]){fill:#eef3fb}',
+    '#bp svg text:not([class]):not([fill]){fill:#1c2430}',
     '#bp svg .s-lab{font-weight:800}',
-    '#bp svg .s-lab:not([fill]){fill:#eef3fb}',
-    '#bp svg .s-dim:not([fill]){fill:#93a2ba}',
+    '#bp svg .s-lab:not([fill]){fill:#1c2430}',
+    '#bp svg .s-dim:not([fill]){fill:#4b5263}',
     '#bp svg .s-cap{font-size:11px}',
-    '#bp svg .s-cap:not([fill]){fill:#93a2ba}',
-    '#bp span.s-cap{font-size:.8em;color:#93a2ba;font-weight:600}',
+    '#bp svg .s-cap:not([fill]){fill:#4b5263}',
+    '#bp span.s-cap{font-size:.8em;color:#4b5263;font-weight:600}',
     /* 강조 색 — 원고가 span.hl·hl-a·hl-r·hl-g 를 그대로 쓴다 */
-    '#bp .hl{color:#7cc6ff;font-weight:800}',
-    '#bp .hl-a{color:#ffd166;font-weight:800}',
-    '#bp .hl-r{color:#ff8fa3;font-weight:800}',
-    '#bp .hl-g{color:#7ee2b8;font-weight:800}',
+    '#bp .hl{color:#1d6fd6;font-weight:800}',
+    '#bp .hl-a{color:#b7791f;font-weight:800}',
+    '#bp .hl-r{color:#d6304a;font-weight:800}',
+    '#bp .hl-g{color:#1e9e6f;font-weight:800}',
     /* 표 */
     '#bp .hv-t{width:100%;border-collapse:collapse;font-size:clamp(12px,1.15vw,22px)}',
-    '#bp .hv-t th,#bp .hv-t td{border:1px solid #2f3b4f;padding:7px 11px;text-align:left;line-height:1.45}',
-    '#bp .hv-t th{background:#16243c;color:#cfe0ff;font-weight:800}',
-    '#bp .hv-t td{background:rgba(15,26,39,.55)}',
+    '#bp .hv-t th,#bp .hv-t td{border:1px solid #cbd5e1;padding:7px 11px;text-align:left;line-height:1.45}',
+    '#bp .hv-t th{background:#eef2f7;color:#1c2430;font-weight:800}',
+    '#bp .hv-t td{background:#fff}',
     '#bp .hv-t .c{text-align:center}',
-    '#bp .hv-t .yes{color:#7ee2b8;font-weight:900}',
-    '#bp .hv-t .no{color:#ff8fa3;font-weight:900}',
-    '#bp .hv-t .tri{color:#ffd166;font-weight:900}',
+    '#bp .hv-t .yes{color:#1e9e6f;font-weight:900}',
+    '#bp .hv-t .no{color:#d6304a;font-weight:900}',
+    '#bp .hv-t .tri{color:#b7791f;font-weight:900}',
     /* 나란히 두 칸 */
     '#bp .hv-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;align-items:center}',
     '@media(max-width:760px){#bp .hv-2{grid-template-columns:1fr}}',
     /* 사진(회로도)은 흰 바탕 위에 그려진 것이라 바탕을 깔아 준다 */
     '#bp .hv-shot{background:#f7fafc;border-radius:10px;padding:8px;text-align:center}',
     '#bp .hv-shot img{max-width:100%;max-height:32vh;height:auto}',
-    '#bp .hv-scap{text-align:center;color:#93a2ba;font-size:clamp(11px,.95vw,17px);margin-top:5px}'
+    '#bp .hv-scap{text-align:center;color:#4b5263;font-size:clamp(11px,.95vw,17px);margin-top:5px}'
   ].join('');
   var st = document.createElement('style');
   st.id = 'hv-bp-css';
@@ -161,8 +161,8 @@ var LESSON = [
 /* ═══════════ 2. 부하 ═══════════ */
 {u:'2. 부하', t:'열부하란?', fig:'load',
  pts:['적정 온·습도를 지키려고 <span class="hl">공급하거나 제거해야 하는 열량</span>이 열부하(공기조화부하)입니다.',
-      '<b style="color:#38bdf8">냉방부하</b> = 제거할 현열 + 잠열 (여름 · 열 빼기)',
-      '<b style="color:#fb7185">난방부하</b> = 보충할 현열 + 잠열 (겨울 · 열 더하기)'],
+      '<b style="color:#0284c7">냉방부하</b> = 제거할 현열 + 잠열 (여름 · 열 빼기)',
+      '<b style="color:#e11d48">난방부하</b> = 보충할 현열 + 잠열 (겨울 · 열 더하기)'],
  ask:'① 교실에 학생이 30명 있을 때와 5명일 때, 냉방부하는 어떻게 달라질까요?<br>② 난방부하를 <b>너무 작게</b> 계산해 설비를 놓으면 겨울에 어떤 일이 생길까요?'},
 
 {u:'2. 부하', t:'부하의 구성요소', fig:'loadPath', cap:'건물 단면으로 본 부하의 통로',
@@ -201,7 +201,7 @@ var LESSON = [
 {u:'3. 설비', t:'공기조화설비의 4대 구성', fig:'comp4', cap:'열원 → 열운반 → 공기조화기 → 실, 그리고 자동제어',
  pts:['공조설비는 <span class="hl">열을 만들고 → 나르고 → 공기를 다듬고 → 자동으로 제어</span>합니다.',
       '<b>열원장치</b>(보일러·냉동기) → <b>열운반장치</b>(덕트·배관·펌프) → <b>공기조화기</b>(코일·가습·송풍) → 실.',
-      '이 흐름을 <b style="color:#a78bfa">자동제어장치</b>가 묶어 줍니다.'],
+      '이 흐름을 <b style="color:#7c3aed">자동제어장치</b>가 묶어 줍니다.'],
  ask:'① 우리 학교 건물에서 열원장치는 <b>어디에</b> 있을까요?<br>② 4대 구성 중 하나가 고장 나면 어떤 일이 생길지 골라서 말해 볼까요?'},
 
 {u:'3. 설비', t:'공조 방식의 분류', fig:'wayTbl',
@@ -210,8 +210,8 @@ var LESSON = [
  ask:'① 우리 교실 에어컨은 어떤 방식일까요? 왜 그렇게 생각하나요?<br>② 큰 건물에서 <b>덕트 방식</b>을 쓰는 이유는 무엇일까요?'},
 
 {u:'3. 설비', t:'정풍량(CAV) vs 변풍량(VAV)', fig:'cav',
- pts:['<b style="color:#38bdf8">CAV 정풍량</b> — 풍량은 일정, <b>송풍 온도</b>를 바꿉니다. 단순·안정.',
-      '<b style="color:#34d399">VAV 변풍량</b> — 송풍 온도는 일정, <b>풍량</b>을 바꿉니다. <span class="hl-g">에너지 절약</span>.'],
+ pts:['<b style="color:#0284c7">CAV 정풍량</b> — 풍량은 일정, <b>송풍 온도</b>를 바꿉니다. 단순·안정.',
+      '<b style="color:#059669">VAV 변풍량</b> — 송풍 온도는 일정, <b>풍량</b>을 바꿉니다. <span class="hl-g">에너지 절약</span>.'],
  ask:'① 빈 회의실에도 같은 바람이 계속 나온다면 무엇이 낭비될까요?<br>② VAV가 에너지 절약형인 까닭을 <b>내 말로</b> 설명해 봅시다.'},
 
 {u:'3. 설비', t:'환기 — 1·2·3종', fig:'vent', cap:'밀어넣으면(급기) 정압, 빨아내면(배기) 부압',
@@ -300,8 +300,8 @@ var LESSON = [
  ask:'① 온도조절기로 실온을 맞추는 과정을 <b>눈·뇌·손</b>으로 설명해 봅시다.<br>② 센서(눈)가 고장 나면 어떤 일이 벌어질까요?'},
 
 {u:'5. 자동제어', t:'시퀀스 제어 vs 피드백 제어', fig:'seqFb',
- pts:['<b style="color:#fbbf24">시퀀스 제어</b> — {{정해진 순서대로}} 진행. 예: {{엘리베이터}}·보일러 연소.',
-      '<b style="color:#a78bfa">피드백 제어</b> — {{결과를 되먹임해 수정}}. 예: {{실온 유지}}·수위 제어.'],
+ pts:['<b style="color:#b45309">시퀀스 제어</b> — {{정해진 순서대로}} 진행. 예: {{엘리베이터}}·보일러 연소.',
+      '<b style="color:#7c3aed">피드백 제어</b> — {{결과를 되먹임해 수정}}. 예: {{실온 유지}}·수위 제어.'],
  ask:'① 엘리베이터는 어느 쪽 제어일까요? 왜 그런가요?<br>② 에어컨의 실온 유지는 어느 쪽일까요?'},
 
 {u:'5. 자동제어', t:'시퀀스 회로 ① 자기유지 · ② 인터록', fig:'hold',
@@ -341,8 +341,8 @@ var LESSON = [
 
 /* ═══════════ 6. 시공 ═══════════ */
 {u:'6. 시공', t:'물배관 — 밀폐 vs 개방', fig:'pipe',
- pts:['<b style="color:#38bdf8">밀폐순환식</b> — 닫힌 고리. <b>{{팽창수조}}</b>가 물의 {{팽창·수축}}을 흡수합니다.',
-      '<b style="color:#34d399">개방순환식</b> — 냉각탑처럼 일부가 대기에 열려 있습니다.'],
+ pts:['<b style="color:#0284c7">밀폐순환식</b> — 닫힌 고리. <b>{{팽창수조}}</b>가 물의 {{팽창·수축}}을 흡수합니다.',
+      '<b style="color:#059669">개방순환식</b> — 냉각탑처럼 일부가 대기에 열려 있습니다.'],
  ask:'① 밀폐 배관에 <b>팽창수조</b>가 없으면 어떤 일이 생길까요?<br>② 개방식은 물이 공기와 닿는데, 어떤 문제가 생기기 쉬울까요?'},
 
 {u:'6. 시공', t:'수온 기준', fig:'tempTbl',
@@ -361,8 +361,8 @@ var LESSON = [
       '{{벨로즈}}형 — 주름관으로 흡수 · {{스위블}}형 — 이음쇠 회전으로 흡수']},
 
 {u:'6. 시공', t:'냉매배관의 4구간', fig:'refPipe', cap:'고압가스 → 고압액 → 저압액 → 저압가스',
- pts:['① 압축기 → 응축기 <b style="color:#fb7185">고압가스</b> · ② 응축기 → 팽창밸브 <b style="color:#fb7185">고압액</b>',
-      '③ 팽창밸브 → 증발기 <b style="color:#38bdf8">저압액</b> · ④ 증발기 → 압축기 <b style="color:#38bdf8">저압가스</b>',
+ pts:['① 압축기 → 응축기 <b style="color:#e11d48">고압가스</b> · ② 응축기 → 팽창밸브 <b style="color:#e11d48">고압액</b>',
+      '③ 팽창밸브 → 증발기 <b style="color:#0284c7">저압액</b> · ④ 증발기 → 압축기 <b style="color:#0284c7">저압가스</b>',
       '굴곡부는 {{적게}}, 곡률반경은 {{크게}}, 배관은 {{짧게}}.'],
  ask:'① 만졌을 때 <b>뜨거운</b> 배관은 4구간 중 어디일까요?<br>② 굴곡을 적게, 길이를 짧게 하는 이유는 무엇일까요?'},
 
@@ -389,14 +389,14 @@ var LESSON = [
 
 /* ═══════════ 정리 ═══════════ */
 {u:'정리', t:'오늘의 정리 ① — 기초 · 부하 · 설비',
- pts:['<b style="color:#38bdf8">1 기초</b> 현열·잠열, 온·습도',
-      '<b style="color:#fb7185">2 부하</b> 냉방=빼기 · 난방=더하기, 계산식',
-      '<b style="color:#34d399">3 설비</b> 4대 구성, 공조 방식, 환기 1·2·3종']},
+ pts:['<b style="color:#0284c7">1 기초</b> 현열·잠열, 온·습도',
+      '<b style="color:#e11d48">2 부하</b> 냉방=빼기 · 난방=더하기, 계산식',
+      '<b style="color:#059669">3 설비</b> 4대 구성, 공조 방식, 환기 1·2·3종']},
 
 {u:'정리', t:'오늘의 정리 ② — 시스템 · 자동제어 · 시공',
- pts:['<b style="color:#fbbf24">4 시스템</b> 보일러, 냉동사이클(압·응·팽·증)',
-      '<b style="color:#a78bfa">5 자동제어</b> 4요소, 시퀀스 회로 4종',
-      '<b style="color:#f472b6">6 시공</b> 배관·수온·트랩·냉매배관·안전',
+ pts:['<b style="color:#b45309">4 시스템</b> 보일러, 냉동사이클(압·응·팽·증)',
+      '<b style="color:#7c3aed">5 자동제어</b> 4요소, 시퀀스 회로 4종',
+      '<b style="color:#db2777">6 시공</b> 배관·수온·트랩·냉매배관·안전',
       '이제 <b>개념 게임</b>으로 익히고, <b>실력 점검</b>으로 확인해요!']}
 
 ];
