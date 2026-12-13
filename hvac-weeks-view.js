@@ -25,8 +25,19 @@
     + '#practice .wk-q h3{margin:4px 0}#practice .quick{margin:10px 0}#practice .row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}'
     + '#practice .row button{min-height:44px;padding:8px 14px;border:1px solid #9fb3c8;border-radius:10px;background:#fff;color:#1d2b3a;cursor:pointer;font:inherit;text-align:left;max-width:100%}'
     + '#practice .row button:disabled{cursor:default;opacity:1}#practice .row button.ok{background:#e3f6e8;border-color:#2e8b57;font-weight:700}#practice .row button.no{background:#fde8e8;border-color:#c0392b}'
+    + '.wk-swipe{display:none}@media screen and (max-width:760px){.slide .wk-swipe.on{display:block;margin:.2rem 0;font-size:.85rem;color:#4a5f68}'
+    + '.slide .wk-wide.wk-over{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:.3rem}.slide .wk-wide.wk-over svg{width:var(--ww);max-width:none}}'
     + '.wk-sheets{margin:8px 0;line-height:2}.wk-sheets a{margin:0 2px}@media print{#practice,.wk-links,.wk-sheets{display:none!important}}';
   document.head.append(css);
+
+  /* A4 폭으로 그린 그림은 폰 폭에 맞추면 글자가 6px 안팎이 된다 → 폰에서는 읽을 크기로 두고, 자리보다 넓으면 그림만 옆으로 밀어 본다 */
+  const wideFigs = s => s.querySelectorAll('.wk-fig svg').forEach(g => {
+    const vb = g.viewBox.baseVal.width; if (vb < 600) return;
+    const f = document.createElement('div'); g.before(f); f.append(g);   // 표·글은 두고 그림만 밀리게
+    const w = Math.round(vb * .8); f.classList.add('wk-wide'); f.style.setProperty('--ww', w + 'px');
+    const p = document.createElement('p'); p.className = 'wk-swipe'; p.textContent = '↔ 그림을 옆으로 밀어 끝까지 보세요.'; f.before(p);
+    new ResizeObserver(() => { if (f.clientWidth) { const o = f.clientWidth < w - 1; f.classList.toggle('wk-over', o); p.classList.toggle('on', o); } }).observe(f);
+  });
 
   /* 1. 시범 장 */
   const slides = el('slides'), L = window.hvacLesson;
@@ -64,7 +75,7 @@
         const art = document.createElement('article'); art.className = 'slide'; art.hidden = true;
         const [h1, h2] = x.h.split(' — ');
         art.innerHTML = `<small>${h1}</small><h3>${h2 || h1}</h3><p></p><div class="wk-fig">${x.f || ''}${x.x || ''}</div><p><b></b></p><nav class="wk-links" aria-label="이번 주 자료">${links(w)}</nav>`;
-        art.querySelector('p').textContent = x.t; art.querySelector('p b').textContent = x.a;
+        art.querySelector('p').textContent = x.t; art.querySelector('p b').textContent = x.a; wideFigs(art);
         const after = lastOf[w] || tail; after.after(art); lastOf[w] = art; if (after === tail) tail = art;
       }
     }
