@@ -10,7 +10,7 @@
 
    그림 내용은 data.js 카드 · lesson.js 슬라이드 본문을 옮긴 것이고,
    수치는 교과서 『공기조화설비』(공업계) 본문에서 확인한 것만 썼다
-   (CO₂ 0.1%=1,000ppm · 1인당 25~30m³/h · TAC 위험률 · 복사 50~70% · 수온 기준 · 냉매배관 4구간).
+   (CO₂ 0.1%=1,000ppm · 1인당 25~30m³/h · TAC 위험률 · 수온 예시 · 냉매배관 4구간).
    슬라이드 빈칸의 답이 되는 글자는 ans:true — 슬라이드에서는 {labels:false} 로 가린다.
 
    공조마스터(gongjo-master)의 figs.js 는 이 파일의 hold · interlock · timeChart · parts · term · ground ·
@@ -163,7 +163,7 @@ var FIGS = (function () {
     } },
 
   therm: { topics: [1], cards: ['건구온도(DB)', '습구온도(WB)'],
-    cap: '건구온도는 보통 온도계, 습구온도는 젖은 헝겊을 감은 온도계 — 증발 때문에 습구가 더 낮다',
+    cap: '건구온도는 보통 온도계, 습구온도는 젖은 헝겊을 감은 온도계 — 증발 때문에 불포화일 때 습구가 더 낮다',
     draw: function () {
       var s = '';
       function th(x, lv) {
@@ -222,9 +222,9 @@ var FIGS = (function () {
 
   /* ─────────── 2. 공기조화 부하 ─────────── */
   co2: { topics: [2], cards: ['환기량 기준'],
-    cap: '환기 — 사람이 내쉬는 CO₂ 를 0.1%(1,000ppm) 이하로 낮추도록 바깥 공기를 들인다',
+    cap: '환기량 계산 예 — 사람과 외기 조건에 따라 CO₂ 농도가 달라진다',
     draw: function () {
-      var s = t(150, 24, '환기량 — 1인당 25~30 m³/h', { a: 'm', b: 1, size: 16 });
+      var s = t(150, 24, '예시 — 1인당 25~30 m³/h', { a: 'm', b: 1, size: 16 });
       s += box(24, 44, 250, 166, { fill: '#fff', c: C.ink, r: 6 });
       [80, 150, 220].forEach(function (x) { s += person(x, 140, 1.1); });
       [[96, 118], [166, 110], [236, 120], [120, 92], [196, 88]].forEach(function (p) {
@@ -236,7 +236,7 @@ var FIGS = (function () {
       s += sub(150, 228, '사람이 많을수록 CO₂ ↑ · 환기하면 ↓');
       s += box(338, 44, 34, 166, { fill: '#fff', c: C.ink, r: 6 }) + rect(341, 112, 28, 95, C.redL, { r: 4 });
       s += line(330, 104, 380, 104, { c: C.red, w: 2, dash: '5 3' });
-      s += t(386, 96, '기준 0.1%', { b: 1, c: C.red, size: 14 }) + sub(386, 114, '(1,000ppm)', { a: 's', c: C.red });
+      s += t(386, 96, '예시 0.1%', { b: 1, c: C.red, size: 14 }) + sub(386, 114, '(1,000ppm)', { a: 's', c: C.red });
       s += t(355, 228, 'CO₂ 농도', { a: 'm', b: 1, size: 14 });
       return F.svg(480, 244, s);
     } },
@@ -370,12 +370,12 @@ var FIGS = (function () {
     } },
 
   vent: { topics: [3], cards: ['환기', '제1종 환기', '제2종 환기', '제3종 환기'],
-    cap: '환기 — 1종은 급기·배기 모두 팬, 2종은 급기팬(실내 정압), 3종은 배기팬(실내 부압)',
+    cap: '환기 — 1종은 급기·배기 모두 팬, 2종은 급기팬(양압 경향), 3종은 배기팬(음압 경향)',
     draw: function () {
       var s = '', X = [22, 178, 334];
       var R = [['제1종 환기', 'fan', 'fan', '실내압 자유', C.ink, '급기팬 + 배기팬', '극장 · 큰 실', false],
-        ['제2종 환기', 'fan', 'nat', '정압 (+)', C.orange, '급기팬 + 자연배기', '클린룸 · 수술실', true],
-        ['제3종 환기', 'nat', 'fan', '부압 (−)', C.blue, '자연급기 + 배기팬', '화장실 · 주방', true]];
+        ['제2종 환기', 'fan', 'nat', '양압 경향', C.orange, '급기팬 + 자연배기', '배기팬 없음', true],
+        ['제3종 환기', 'nat', 'fan', '음압 경향', C.blue, '자연급기 + 배기팬', '급기팬 없음', true]];
       R.forEach(function (r, i) {
         var x = X[i], cx = x + 62;
         s += t(cx, 26, r[0], { a: 'm', b: 1, size: 16 }) + box(x, 50, 124, 110, { fill: '#fff', c: C.ink, r: 4 });
@@ -385,7 +385,7 @@ var FIGS = (function () {
         s += t(cx, 132, r[3], { a: 'm', b: 1, c: r[4], size: i ? 17 : 14, ans: r[7] });
         s += t(cx, 182, r[5], { a: 'm', size: 13, b: 1, ans: r[7] }) + sub(cx, 204, r[6], { ans: true });
       });
-      s += t(240, 230, '팬(●)으로 밀어 넣으면 정압, 빨아내면 부압', { a: 'm', size: 13, c: C.sub, ans: true });
+      s += t(240, 230, '팬(●) 위치로 구분 · 압력 차는 풍량과 누설에도 영향받음', { a: 'm', size: 13, c: C.sub, ans: true });
       return F.svg(480, 244, s);
     } },
 
@@ -486,7 +486,7 @@ var FIGS = (function () {
       var B = [[72, 40, '응축기'], [290, 40, '팽창밸브'], [72, 208, '압축기'], [290, 208, '증발기']];
       B.forEach(function (b) { s += box(b[0], b[1], 120, 52, { fill: '#fff', c: C.ink, w: 2, label: b[2], size: 17, ans: true }); });
       s += t(140, 150, '고압가스', { b: 1, c: C.red, size: 14, ans: true }) + t(241, 50, '고압액', { a: 'm', b: 1, c: C.red, size: 14, ans: true });
-      s += t(342, 150, '저압액', { a: 'e', b: 1, c: C.blue, size: 14, ans: true }) + t(241, 252, '저압가스', { a: 'm', b: 1, c: C.blue, size: 14, ans: true });
+      s += t(342, 150, '저압 기액', { a: 'e', b: 1, c: C.blue, size: 14, ans: true }) + t(241, 252, '저압가스', { a: 'm', b: 1, c: C.blue, size: 14, ans: true });
       s += arrow(70, 66, 20, 66, { c: C.red, w: 2.4 }) + t(40, 96, '열 방출', { a: 'm', size: 13, c: C.red, b: 1 });
       s += arrow(462, 234, 414, 234, { c: C.blue, w: 2.4 }) + t(440, 206, '열 흡수\n(냉방)', { a: 'm', size: 13, c: C.blue, b: 1 });
       s += t(241, 150, '냉매 순환', { a: 'm', size: 14, c: C.sub });
@@ -700,7 +700,7 @@ var FIGS = (function () {
     } },
 
   pid: { topics: [5],
-    cap: '제어 동작 비교 — 2위치는 오르내리고, 비례는 오차가 조금 남고, PID 는 목푯값에 정확히 맞춘다',
+    cap: '제어 동작 비교 — 2위치는 오르내리고, 비례는 오차가 조금 남고, PID는 세 항을 조합한다. 설정에 따라 응답이 달라진다',
     draw: function () {
       var s = arrow(50, 220, 50, 34, { w: 1.6 }) + arrow(50, 220, 464, 220, { w: 1.6 });
       s += line(50, 100, 460, 100, { c: C.ink, w: 1.4, dash: '6 4' }) + t(46, 100, '목푯값', { a: 'e', size: 13, b: 1 });
@@ -714,7 +714,7 @@ var FIGS = (function () {
       s += t(56, 30, '온도', { b: 1, size: 14 }) + t(462, 238, '시간 →', { a: 'e', size: 13, c: C.sub });
       s += t(240, 158, '2위치', { b: 1, c: C.red, size: 15 }) + t(300, 158, '계속 오르내림', { size: 14, c: C.red, ans: true });
       s += t(240, 182, '비례', { b: 1, c: C.orange, size: 15 }) + t(300, 182, '오차가 남음', { size: 14, c: C.orange, ans: true });
-      s += t(240, 206, 'PID', { b: 1, c: C.green, size: 15 }) + t(300, 206, '목푯값에 정확히', { size: 14, c: C.green, ans: true });
+      s += t(240, 206, 'PID', { b: 1, c: C.green, size: 15 }) + t(300, 206, '오차를 줄인 예', { size: 14, c: C.green, ans: true });
       return F.svg(480, 250, s);
     } },
 
@@ -759,7 +759,7 @@ var FIGS = (function () {
     } },
 
   trap: { topics: [6], cards: ['증기트랩'],
-    cap: '증기트랩 — 증기는 막고, 식어서 생긴 물(응축수)만 환수관으로 보낸다',
+    cap: '증기트랩 — 생증기 손실을 줄이면서 응축수를 배출한다',
     draw: function () {
       var s = line(14, 50, 200, 50, { c: C.orange, w: 5 }) + line(200, 50, 200, 70, { c: C.orange, w: 5 }) + arrow(40, 36, 110, 36, { c: C.orange, w: 2 });
       s += t(14, 22, '증기 공급관', { b: 1, size: 14, c: C.orange });

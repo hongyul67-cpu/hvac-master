@@ -173,9 +173,9 @@ span.gi-veil{display:inline-block}
     if(!window.BoardPro || !ALL.length){
       alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
     }
-    /* 그림(LESSFIG)은 원고 밖이라 여기서 장마다 svg 로 붙여 두고 giVeil 로 감싼다(12-09) */
+    /* 그림(LESSFIG)은 원고 밖이라 여기서 장마다 svg 로 붙인다. */
     ALL.forEach(function(s){ if(!s._gv && !s.svg && s.fig && SF[s.fig]) s.svg = SF[s.fig]; });
-    giVeil(ALL);
+    // 수업용 그림을 처음부터 표시하고 단원 평가는 별도로 진행한다.
     var units = [];
     ALL.forEach(function(s){ if(units.indexOf(s.u) < 0) units.push(s.u); });
 
