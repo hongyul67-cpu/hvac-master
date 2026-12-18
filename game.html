@@ -400,6 +400,7 @@ function renderMatch(){
   });
 }
 function matchTap(b){
+  if(b.disabled || b.classList.contains('done')) return;
   if(!match.sel){ match.sel=b; b.classList.add('sel'); return; }
   if(match.sel===b){ b.classList.remove('sel'); match.sel=null; return; }
   if(match.sel.dataset.side===b.dataset.side){ // 같은 쪽 재선택
@@ -407,10 +408,11 @@ function matchTap(b){
   }
   var a=match.sel; match.sel=null; a.classList.remove('sel');
   if(a.dataset.i===b.dataset.i){
+    a.disabled=b.disabled=true;
     a.classList.add('done'); b.classList.add('done');
     FX.ok(b,{base:10}); match.done++; statHit();
     if(match.done===match.pairs.length){
-      setTimeout(function(){ FX.banner({icon:'🔗',title:'모두 연결 완료!',
+      setTimeout(function(){ if(!a.isConnected) return; FX.banner({icon:'🔗',title:'모두 연결 완료!',
         sub:'점수 <b>'+FX.score()+'</b> · 최고 콤보 <b>'+FX.best()+'</b><br>'+statLine(),
         stars:FX.starsFor(match.miss),btn:'기록 보기 · 제출 →',onClose:modeMenu}); },420);
     }
@@ -472,7 +474,7 @@ function tryPlace(chipEl,bucket,s){
     bucket.querySelector('.drop').appendChild(chipEl);
     FX.ok(chipEl,{base:10}); sortG.placed++; statHit();
     if(sortG.placed===s.items.length){
-      setTimeout(function(){ nextSort(); },420);
+      setTimeout(function(){ if(!chipEl.isConnected) return; nextSort(); },420);
     }
   } else {
     sortG.miss++; FX.no(chipEl); chipEl.classList.remove('sel');
@@ -494,11 +496,12 @@ function nextSort(){
 var ord={};
 function startOrder(){ ord.sets=shuffle(poolOrders()); ord.oi=0; runOrder(); }
 function runOrder(){
+  touchSel=null;
   var o=ord.sets[ord.oi];
   var mixed=shuffle(o.steps.map(function(s,i){return {s:s,ans:i};}));
   // 우연히 정답 순서면 한 번 더 섞기
   var ok=mixed.every(function(m,i){return m.ans===i;});
-  if(ok) mixed=shuffle(mixed);
+  if(ok) mixed.push(mixed.shift());
   ord.cur=mixed;
   render_order(o);
 }
@@ -511,15 +514,15 @@ function render_order(o){
     + '<div class="orderlist" id="olist">'
     +   ord.cur.map(function(m,i){return '<div class="ostep" draggable="true" data-ans="'+m.ans+'"><span class="no">'+(i+1)+'</span>'+esc(m.s)+'</div>';}).join('')
     + '</div>'
-    + '<button class="btn" onclick="checkOrder()">순서 확인 ✓</button>';
+    + '<button class="btn" id="orderCheck" onclick="checkOrder()">순서 확인 ✓</button>';
   wireOrder();
 }
 function wireOrder(){
   var list=document.getElementById('olist'), dragEl=null;
   Array.prototype.forEach.call(list.children,function(it){
-    it.ondragstart=function(){ dragEl=it; it.classList.add('drag'); };
+    it.ondragstart=function(){ if(touchSel) touchSel.style.outline=''; touchSel=null; dragEl=it; it.classList.add('drag'); };
     it.ondragend=function(){ it.classList.remove('drag'); renumber(); };
-    it.ondragover=function(e){ e.preventDefault();
+    it.ondragover=function(e){ if(!dragEl || list.dataset.checked) return; e.preventDefault();
       var after=belowEl(list,e.clientY);
       if(after==null) list.appendChild(dragEl); else list.insertBefore(dragEl,after);
     };
@@ -530,6 +533,7 @@ function wireOrder(){
 }
 var touchSel=null;
 function touchMove(it){
+  if(it.parentElement.dataset.checked) return;
   if(!touchSel){ touchSel=it; it.style.outline='2px solid #22d3ee'; return; }
   if(touchSel===it){ it.style.outline=''; touchSel=null; return; }
   var list=document.getElementById('olist');
@@ -547,14 +551,21 @@ function belowEl(list,y){
 }
 function renumber(){ var l=document.getElementById('olist'); Array.prototype.forEach.call(l.children,function(it,i){ it.querySelector('.no').textContent=i+1; }); }
 window.checkOrder=function(){
+  var check=document.getElementById('orderCheck');
+  if(!check || check.disabled) return;
   var list=document.getElementById('olist'); var items=Array.prototype.slice.call(list.children);
   var wrong=0;
   items.forEach(function(it,i){ it.classList.remove('ok');
     if(parseInt(it.dataset.ans,10)===i){ it.classList.add('ok'); } else { wrong++; } });
+  if(touchSel) touchSel.style.outline='';
+  touchSel=null;
   if(wrong===0){
+    check.disabled=true;
+    list.dataset.checked='1';
+    items.forEach(function(it){ it.draggable=false; });
     FX.ok(list,{base:20,n:16}); statHit();
     var last=ord.oi===ord.sets.length-1;
-    setTimeout(function(){ FX.banner({icon:'🔢',title:'순서 정답!',
+    setTimeout(function(){ if(!list.isConnected) return; FX.banner({icon:'🔢',title:'순서 정답!',
       sub:(last?'모든 순서 문제 완료! ':'')+'점수 <b>'+FX.score()+'</b><br>'+statLine(),
       stars:3,btn:last?'기록 보기 · 제출 →':'다음 →',
       onClose:function(){ if(last){modeMenu();} else {ord.oi++; runOrder();} }}); },420);
